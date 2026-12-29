@@ -336,10 +336,12 @@ class DirectoryTest extends SdCoreTestCase
             ->assertSchemaStateSet([
                 'subject' => 'Message from Viewing Member via the SCOUTS South Africa directory',
             ])
-            ->callAction(TestAction::make('contact')->table($attachment), [
+            ->setActionData([
                 'subject' => 'Camp planning',
                 'message' => "Hi Lis,\n\nCan we talk about camp?",
             ])
+            ->callMountedAction()
+            ->assertHasNoActionErrors()
             ->assertNotified('Message sent to Lis Leader');
 
         $this->assertDatabaseHas('system_contact_messages', [
